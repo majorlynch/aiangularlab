@@ -1,29 +1,29 @@
 # Stage 1: Build Angular App
-FROM node:20 AS build
+#FROM node:20 AS build
 
 # Set working directory
-WORKDIR /app
+#WORKDIR /app
 
 # Copy package.json and package-lock.json
-COPY package*.json ./
+#COPY package*.json ./
 
 # Install dependencies
-RUN npm install
+#RUN npm install
 
 # Copy the rest of the project
-COPY . .
+#COPY . .
 
 # Build Angular app in production mode
-RUN npm run build 
+#RUN npm run build 
 
 # Stage 2: Serve with Nginx
-FROM nginx:alpine
+#FROM nginx:alpine
 
 # Copy built Angular files from Stage 1
-COPY --from=build /app/dist/aiangularlab /usr/share/nginx/html
+#COPY --from=build /app/dist/aiangularlab /usr/share/nginx/html
 
 # Expose port 80
-EXPOSE 80
+#EXPOSE 80
 
 # Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+#CMD ["nginx", "-g", "daemon off;"]
