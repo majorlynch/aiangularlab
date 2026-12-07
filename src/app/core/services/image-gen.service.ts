@@ -36,7 +36,7 @@ export class ImageGenService implements OnInit {
     });
 
     const body = {prompt: prompt, model: model};
-
+    
     return this.http.post<ChatResponseType>(environment.apiUrlChatGPTGenImage, body, { headers });
   }
 
@@ -46,7 +46,7 @@ export class ImageGenService implements OnInit {
         map((res: ChatResponseType) =>  res.response)));
     else
       return from([
-        'https://madebyconor.com/assets/img/user.jpg',
+        'https://nodejslab-production.up.railway.app/assets/img/user.jpg',
       ]);
   }
 }

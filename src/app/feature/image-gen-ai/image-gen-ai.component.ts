@@ -15,7 +15,7 @@ import { finalize } from 'rxjs';
 export class ImageGenAiComponent {
   imageGenInstruction: string = '';
   imageSrc: string | undefined = '';
-  chatGptImageModels :string[] = ['dall-e-2','dall-e-3'];
+  chatGptImageModels :string[] = ['gpt-image-2.6-flare', 'dall-e-2', 'dall-e-3'];
   selectedModel: string = 'dall-e-2';
   isLoadingAIResponse: boolean = false;
 

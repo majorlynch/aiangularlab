@@ -1,13 +1,13 @@
 export enum AI_NAMES {
-  CHATGPT = 'ChatGPT',
   GEMINI = 'Gemini',
+  CHATGPT = 'ChatGPT',
   DEEPSEEK = 'Deepseek',
   MISTRAL = 'Mistral',
 }
 
 export enum AI_KEYS {
-  CHATGPT = 'API_KEY_CHATGPT',
   GEMINI = 'API_KEY_GEMINI',
+  CHATGPT = 'API_KEY_CHATGPT',
   DEEPSEEK = 'API_KEY_DEEPSEEK',
   MISTRAL = 'API_KEY_MISTRAL',
 }

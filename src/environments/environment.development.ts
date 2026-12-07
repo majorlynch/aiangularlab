@@ -1,4 +1,4 @@
-const baseUrl= 'https://madebyconor.com/';
+const baseUrl= 'https://nodejslab-production.up.railway.app/';
 
 export const environment = {
     production: false,
@@ -11,8 +11,8 @@ export const environment = {
     apiUrlChatGPTPrompt: baseUrl + 'n1/chatgptprompt',
     apiUrlChatGPTGenImage: baseUrl + 'n1/chatgptgenimage',
     featureFlags: {
-      ChatGPT: true,
       Gemini: true,
+      ChatGPT: true,
       Deepseek: true,
       Mistral: true,
       PromptSampleText: false

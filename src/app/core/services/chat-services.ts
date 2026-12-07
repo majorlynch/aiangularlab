@@ -132,7 +132,7 @@ export class ChatService {
       return '';
     }
     const response: GenerateContentResponse = await this.ai.models.generateContent({
-      model: "gemini-2.0-flash",
+      model: "gemini-3.8-flash",
       contents: [
         createUserContent([
           imageQuestion,
@@ -252,16 +252,16 @@ export class ChatService {
   getContactData(): Observable<aiDetail[]> {
     return of([
       {
-        aiName: AI_NAMES.CHATGPT,
-        aiImage: 'assets/images/chatgpt.png',
-        aiOnlineStatus: 'online',
-        featured: this.featureFlagService.getFlag(AI_NAMES.CHATGPT)
-      },
-      {
         aiName: AI_NAMES.GEMINI,
         aiImage: 'assets/images/gemini.png',
         aiOnlineStatus: 'online',
         featured: this.featureFlagService.getFlag(AI_NAMES.GEMINI)
+      },
+      {
+        aiName: AI_NAMES.CHATGPT,
+        aiImage: 'assets/images/chatgpt.png',
+        aiOnlineStatus: 'online',
+        featured: this.featureFlagService.getFlag(AI_NAMES.CHATGPT)
       },
       {
         aiName: AI_NAMES.DEEPSEEK,
