@@ -13,12 +13,6 @@ import { OpenAI } from 'openai';
 export class ImageGenService implements OnInit {
   apiKeyGemini: string = '';
 
-  //ChatGPT
-  // chatAPTAI = new OpenAI({
-  //   apiKey: '', //environment.apiKeyChatGPT,
-  //   dangerouslyAllowBrowser: true,
-  // });
-
   constructor(private http: HttpClient,
               private apiKeysService: ApiKeysService) {}
 

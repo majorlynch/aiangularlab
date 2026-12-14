@@ -141,24 +141,6 @@ export class ChatService {
       ]
     });
     return response.candidates?.[0]?.content?.parts?.[0]?.text;
-    /*
-    return this.http.post<any>('/n1/geminiimageread/', {
-        imageContent,
-        imageQuestion
-      }).pipe(
-        map(res => {
-          if (res.success) {
-            return res.response;
-          } else {
-            throw new Error(res.message || 'Unknown error');
-          }
-        }),
-        catchError(err => {
-          console.error('Gemini API error:', err);
-          return throwError(() => err);
-        })
-      );
-    */
   }
 
   getGeminiImageRead(imageContent: string, imageQuestion: string): Observable<string | undefined> {
@@ -205,21 +187,7 @@ export class ChatService {
     const body = {
       messages: chatHistory
     };
-    return this.http.post<string>(environment.apiUrlMistralChat, body, { headers });    /*
-    let response: string = '';
-    const result = await this.mistralClient.chat.stream({
-      model: "mistral-large-latest",
-      messages: chatHistory as any,
-    });
-
-    for await (const chunk of result) {
-      let streamText = chunk.data.choices[0].delta.content;
-      if (typeof streamText === "string") {
-        response += streamText;
-      }
-    }
-    return response;
-    */
+    return this.http.post<string>(environment.apiUrlMistralChat, body, { headers });
   }
 
   getMistralChat(chatHistory: ChatHistory[], returnMockText?: boolean
