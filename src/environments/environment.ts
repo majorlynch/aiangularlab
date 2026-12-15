@@ -14,8 +14,8 @@ export const environment = {
     featureFlags: {
       Gemini: true,
       ChatGPT: true,
-      Deepseek: true,
-      Mistral: true,
+      Deepseek: false,
+      Mistral: false,
       PromptSampleText: false
     },
 };
