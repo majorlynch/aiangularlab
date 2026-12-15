@@ -43,6 +43,7 @@ export class ChatService {
         this.ai = new GoogleGenAI({
           apiKey: this.apiKeyGemini,
         });
+      }
     });
   }
 
