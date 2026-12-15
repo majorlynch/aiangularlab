@@ -1,5 +1,5 @@
-//const baseUrl= 'https://nodejslab-production.up.railway.app';
-const baseUrl= 'http://localhost:3000';
+const baseUrl= 'https://nodejslab-production.up.railway.app';
+//const baseUrl= 'http://localhost:3000';
 
 export const environment = {
     production: false,
