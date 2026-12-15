@@ -24,18 +24,9 @@ export class ChatService {
   docs: any;
   response: any;
   apiKeyGemini: string = '';
-  //apiKeyDeepSeek: string = '';
-  //apiKeyMistral: string = '';
-  //apiKeyChatGPT: string = '';
 
   //Gemini
   ai: GoogleGenAI | null = null;
-
-  //Deepseek
-  //deepseekAI: OpenAI | null = null;
-
-  //Mistral
-  //mistralClient: Mistral | null = null;
 
   constructor(private http: HttpClient,
     private featureFlagService: FeatureFlagService,
@@ -52,17 +43,6 @@ export class ChatService {
         this.ai = new GoogleGenAI({
           apiKey: this.apiKeyGemini,
         });
-
-        // //DeepSeek
-        // this.deepseekAI = new OpenAI({
-        //   baseURL: 'https://api.deepseek.com',
-        //   dangerouslyAllowBrowser: true,
-        //   apiKey: this.apiKeyDeepSeek,
-        // });
-
-        //Mistral
-        //this.mistralClient = new Mistral({ apiKey: this.apiKeyMistral });
-      }
     });
   }
 
@@ -81,31 +61,6 @@ export class ChatService {
     };
     console.log(body);
     return this.http.post(environment.apiUrlGeminiChat, body, { headers });
-    /*
-    if (!this.ai) {
-      console.log('Gemini AI not set');
-      return '';
-    }
-
-    const chat = this.ai.chats.create({
-      model: 'gemini-2.0-flash',
-      history: [
-        {
-          role: 'user',
-          parts: userHistory,
-        },
-        {
-          role: 'model',
-          parts: aiHistory,
-        },
-      ],
-    });
-
-    this.response = await chat.sendMessage({
-      message: chatPrompt,
-    });
-    return this.response.text;
-    */
   }
 
   getGeminiChat(
